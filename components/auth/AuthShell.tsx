@@ -2,7 +2,7 @@ import type { ReactNode } from 'react'
 import Link from 'next/link'
 import { CircleHelp, Home, ShieldCheck } from 'lucide-react'
 
-type AuthMode = 'login' | 'signup' | 'set-password'
+type AuthMode = 'login' | 'signup' | 'forgot-password' | 'set-password'
 
 interface AuthShellProps {
   mode: AuthMode
@@ -11,14 +11,19 @@ interface AuthShellProps {
 
 const copy = {
   login: {
-    eyebrow: 'Welcome back',
+    eyebrow: '',
     heading: 'Sign in to FinFlow',
-    subtitle: 'Your dashboard, budgets, and spending history are ready when you are.',
+    subtitle: '',
   },
   signup: {
     eyebrow: '',
     heading: 'Create your account',
-    subtitle: 'Set up your personal finance workspace in just a few calm minutes.',
+    subtitle: '',
+  },
+  'forgot-password': {
+    eyebrow: '',
+    heading: 'Forgot your password?',
+    subtitle: "Enter your email and we'll send you a reset link.",
   },
   'set-password': {
     eyebrow: 'One last step',
@@ -40,7 +45,7 @@ export default function AuthShell({ mode, children }: AuthShellProps) {
         <div className="absolute -top-16 right-[8%] h-52 w-52 rounded-full bg-violet-200/40 blur-3xl" />
       </div>
 
-      <header className="relative z-10 mx-auto flex w-full max-w-[416px] items-center justify-between gap-4">
+      <header className="relative z-10 flex w-full items-center justify-between gap-4">
         <Link
           href="/"
           aria-label="Back to home"
@@ -63,12 +68,14 @@ export default function AuthShell({ mode, children }: AuthShellProps) {
         <div className="w-full max-w-[416px]">
           <div className="auth-fade-up mb-7 text-center">
             {activeCopy.eyebrow && (
-              <p className="text-xs font-black uppercase tracking-[0.24em] text-teal-600">{activeCopy.eyebrow}</p>
+              <p className="text-xs font-semibold uppercase tracking-[0.24em] text-teal-600">{activeCopy.eyebrow}</p>
             )}
-            <h1 className={`${activeCopy.eyebrow ? 'mt-3' : ''} text-[clamp(1.9rem,3vw+1.2rem,2.5rem)] font-black tracking-[-0.06em] text-slate-950`}>
+            <h1 className={`${activeCopy.eyebrow ? 'mt-3' : ''} text-[clamp(1.9rem,3vw+1.2rem,2.5rem)] font-semibold tracking-tight text-slate-950`}>
               {activeCopy.heading}
             </h1>
-            <p className="mt-3 text-sm leading-6 text-slate-500">{activeCopy.subtitle}</p>
+            {activeCopy.subtitle && (
+              <p className="mt-3 text-sm leading-6 text-slate-500">{activeCopy.subtitle}</p>
+            )}
           </div>
 
           {children}

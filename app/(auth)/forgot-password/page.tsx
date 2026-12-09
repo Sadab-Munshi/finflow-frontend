@@ -8,7 +8,9 @@ import { Mail, ArrowLeft, CheckCircle } from 'lucide-react'
 import { createClient } from '@/lib/supabase/client'
 import toast from 'react-hot-toast'
 import Link from 'next/link'
-import AuthBackground from '@/components/auth/AuthBackground'
+import AuthShell from '@/components/auth/AuthShell'
+import AuthField from '@/components/auth/AuthField'
+import AuthPrimaryButton from '@/components/auth/AuthPrimaryButton'
 
 const schema = z.object({
   email: z.string().email('Invalid email address'),
@@ -45,73 +47,69 @@ export default function ForgotPasswordPage() {
   }
 
   return (
-    <main className="min-h-screen overflow-y-auto flex items-center justify-center py-8 px-4">
-      <AuthBackground />
-      <div className="w-full max-w-md">
-        <div className="bg-white/5 backdrop-blur-xl border border-white/10 rounded-2xl p-8 shadow-[0_0_60px_rgba(0,212,255,0.05)]">
-          {!sent ? (
-            <>
-              <div className="text-center mb-8">
-                <div className="inline-flex items-center justify-center w-12 h-12 rounded-2xl bg-[#00D4FF]/10 border border-[#00D4FF]/20 mb-4">
-                  <Mail className="w-6 h-6 text-[#00D4FF]" />
-                </div>
-                <h1 className="text-3xl font-bold text-gray-900">Forgot Your Password?</h1>
-                <p className="text-gray-500 text-sm mt-1">No worries. Enter your email and we'll send you a reset link.</p>
-              </div>
+    <AuthShell mode="forgot-password">
+      {!sent ? (
+        <div className="auth-fade-up space-y-5" style={{ animationDelay: '90ms' }}>
+          {/* eslint-disable-next-line react-hooks/refs -- react-hook-form handleSubmit is safe as a form submit handler. */}
+          <form onSubmit={handleSubmit(onSubmit)} className="space-y-4">
+            <AuthField
+              {...register('email')}
+              label="Email"
+              type="email"
+              placeholder="you@example.com"
+              autoComplete="email"
+              icon={<Mail className="h-4 w-4" />}
+              error={errors.email?.message}
+              reserveHelperSpace={false}
+            />
 
-              <form onSubmit={handleSubmit(onSubmit)} className="space-y-4">
-                <div>
-                  <label className="block text-xs font-semibold uppercase tracking-widest text-gray-800 mb-2">Email</label>
-                  <div className="relative">
-                    <Mail className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-gray-400" />
-                    <input
-                      {...register('email')}
-                      type="email"
-                      placeholder="you@example.com"
-                      className="w-full bg-gray-100 border-0 rounded-2xl pl-10 pr-4 py-3 text-gray-900 placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-black/10 transition-all"
-                    />
-                  </div>
-                  {errors.email && <p className="text-red-400 text-xs mt-1">{errors.email.message}</p>}
-                </div>
+            <AuthPrimaryButton
+              type="submit"
+              status={loading ? 'loading' : 'idle'}
+              idleLabel="Send reset link"
+              loadingLabel="Sending…"
+            />
+          </form>
 
-                <button
-                  type="submit"
-                  disabled={loading}
-                  className="w-full py-3 rounded-xl font-semibold text-[#0A0F1E] bg-gradient-to-r from-[#00D4FF] to-[#0099bb] hover:brightness-110 transition-all disabled:opacity-50"
-                >
-                  {loading ? 'Sending...' : 'Send Reset Link'}
-                </button>
-              </form>
-
-              <div className="mt-6 text-center">
-                <Link href="/login" className="inline-flex items-center gap-2 text-gray-800 font-semibold text-sm hover:text-black transition-colors">
-                  <ArrowLeft className="w-4 h-4" /> Back to login
-                </Link>
-              </div>
-            </>
-          ) : (
-            <div className="text-center">
-              <div className="inline-flex items-center justify-center w-16 h-16 rounded-full bg-green-500/10 border border-green-500/20 mb-6">
-                <CheckCircle className="w-8 h-8 text-green-400" />
-              </div>
-              <h2 className="text-3xl font-bold text-gray-900 mb-2">Check Your Inbox!</h2>
-              <p className="text-gray-500 text-sm mb-1">We've sent a reset link to</p>
-              <p className="text-blue-600 font-medium mb-6">{sentEmail}</p>
-              <button
-                onClick={() => setSent(false)}
-                className="text-gray-800 font-semibold text-sm hover:text-black transition-colors"
-              >
-                Didn't receive it? Resend
-              </button>
-              <div className="mt-4">
-                <Link href="/login" className="inline-flex items-center gap-2 text-gray-800 font-semibold text-sm hover:text-black transition-colors">
-                  <ArrowLeft className="w-4 h-4" /> Back to login
-                </Link>
-              </div>
-            </div>
-          )}
+          <p className="text-center text-sm text-slate-500">
+            <Link
+              href="/login"
+              className="inline-flex items-center gap-1.5 font-semibold text-slate-900 underline decoration-teal-300 underline-offset-4 hover:text-teal-700"
+            >
+              <ArrowLeft className="h-4 w-4" />
+              Back to sign in
+            </Link>
+          </p>
         </div>
-      </div>
-    </main>
+      ) : (
+        <div className="auth-fade-up space-y-5 text-center" style={{ animationDelay: '90ms' }}>
+          <div className="mx-auto inline-flex h-14 w-14 items-center justify-center rounded-full border border-teal-100 bg-teal-50">
+            <CheckCircle className="h-7 w-7 text-teal-600" />
+          </div>
+          <div>
+            <h2 className="text-xl font-semibold tracking-tight text-slate-950">Check your inbox</h2>
+            <p className="mt-2 text-sm leading-6 text-slate-500">
+              We&apos;ve sent a reset link to{' '}
+              <span className="font-semibold text-slate-800">{sentEmail}</span>
+            </p>
+          </div>
+          <button
+            onClick={() => setSent(false)}
+            className="text-sm font-semibold text-slate-900 underline decoration-teal-300 underline-offset-4 hover:text-teal-700"
+          >
+            Didn&apos;t receive it? Resend
+          </button>
+          <p className="text-center text-sm text-slate-500">
+            <Link
+              href="/login"
+              className="inline-flex items-center gap-1.5 font-semibold text-slate-900 underline decoration-teal-300 underline-offset-4 hover:text-teal-700"
+            >
+              <ArrowLeft className="h-4 w-4" />
+              Back to sign in
+            </Link>
+          </p>
+        </div>
+      )}
+    </AuthShell>
   )
 }
