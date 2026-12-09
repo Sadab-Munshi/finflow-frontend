@@ -49,9 +49,6 @@ export default function LandingPage() {
       description:
         'Simply speak your transactions naturally. FinFlow understands multiple languages and accents.',
       icon: Mic,
-      iconGradient: 'from-indigo-500 to-violet-600 shadow-indigo-500/25',
-      cardAccent: 'hover:border-indigo-300/80',
-      spotlight: 'rgba(99, 102, 241, 0.10)',
       Visual: VoicePillVisual,
     },
     {
@@ -59,9 +56,6 @@ export default function LandingPage() {
       description:
         'Point your camera at any receipt. We extract the details automatically, no typing needed.',
       icon: ScanLine,
-      iconGradient: 'from-amber-500 to-orange-600 shadow-amber-500/25',
-      cardAccent: 'hover:border-amber-300/80',
-      spotlight: 'rgba(245, 158, 11, 0.12)',
       Visual: TearTicketReceiptVisual,
     },
     {
@@ -69,9 +63,6 @@ export default function LandingPage() {
       description:
         'Get personalized insights about your spending patterns and opportunities to save.',
       icon: Brain,
-      iconGradient: 'from-rose-500 to-pink-600 shadow-rose-500/25',
-      cardAccent: 'hover:border-rose-300/80',
-      spotlight: 'rgba(244, 63, 94, 0.10)',
       Visual: InsightPulseVisual,
     },
     {
@@ -79,9 +70,6 @@ export default function LandingPage() {
       description:
         'Beautiful, easy-to-understand reports delivered to you every month.',
       icon: FileText,
-      iconGradient: 'from-sky-500 to-blue-600 shadow-sky-500/25',
-      cardAccent: 'hover:border-sky-300/80',
-      spotlight: 'rgba(14, 165, 233, 0.10)',
       Visual: MonthlyReportVisual,
     },
     {
@@ -89,9 +77,6 @@ export default function LandingPage() {
       description:
         'Set budgets for different categories and track your progress in real-time.',
       icon: PiggyBank,
-      iconGradient: 'from-emerald-500 to-teal-600 shadow-emerald-500/25',
-      cardAccent: 'hover:border-emerald-300/80',
-      spotlight: 'rgba(16, 185, 129, 0.10)',
       Visual: BudgetGaugeVisual,
     },
     {
@@ -99,9 +84,6 @@ export default function LandingPage() {
       description:
         'Your financial data is encrypted and stored securely in the cloud at all times.',
       icon: Shield,
-      iconGradient: 'from-slate-700 to-slate-900 shadow-slate-700/25',
-      cardAccent: 'hover:border-slate-300/80',
-      spotlight: 'rgba(15, 23, 42, 0.08)',
       Visual: SecurityVaultVisual,
     },
   ]
@@ -112,36 +94,29 @@ export default function LandingPage() {
       title: 'Speak, Scan, or Type',
       description:
         'Add transactions however you prefer. Use your voice, scan a receipt, or type it out.',
-      gradient: 'from-teal-600 to-emerald-500',
-      beamVariant: 'ocean' as const,
     },
     {
       number: '02',
       title: 'Review and Confirm',
       description:
         'Our AI organizes everything for you. Just review and confirm the details.',
-      gradient: 'from-indigo-600 to-sky-500',
-      beamVariant: 'colorful' as const,
     },
     {
       number: '03',
       title: 'Track and Grow',
       description:
         'Watch your financial picture come together with insights and reports.',
-      gradient: 'from-amber-500 to-orange-500',
-      beamVariant: 'sunset' as const,
     },
   ]
 
   return (
     <div className="overflow-x-hidden">
       {/* ── HERO (Instant static text rendering, 2-col on tablet, balanced full-width container on desktop) ── */}
-      <section className="relative z-0 min-h-fit flex flex-col justify-center pt-4 pb-10 md:py-14 lg:py-20 bg-gradient-to-b from-[#f0f9f4] via-white to-[#e8f4fd]">
+      <section className="relative z-0 min-h-fit flex flex-col justify-center pt-4 pb-10 md:py-14 lg:py-20 bg-slate-50">
         {/* Ambient multi-layered glow backdrop */}
         <div className="absolute inset-0 -z-10 overflow-hidden pointer-events-none">
-          <div className="absolute -top-16 left-1/2 -translate-x-1/2 w-[520px] h-[340px] bg-gradient-to-tr from-teal-200/45 via-emerald-200/35 to-sky-200/40 rounded-full blur-3xl" />
-          <div className="absolute top-1/3 -left-24 w-80 h-80 bg-teal-300/20 rounded-full blur-3xl" />
-          <div className="absolute bottom-10 -right-24 w-80 h-80 bg-sky-300/20 rounded-full blur-3xl" />
+          <div className="absolute -top-24 left-[12%] h-[340px] w-[520px] rounded-full bg-[radial-gradient(circle,rgba(153,246,228,0.5)_0%,transparent_70%)]" />
+          <div className="absolute -top-16 right-[8%] h-80 w-80 rounded-full bg-[radial-gradient(circle,rgba(221,214,254,0.4)_0%,transparent_70%)]" />
         </div>
 
         <div className="max-w-7xl mx-auto w-full px-4 sm:px-6 lg:px-8">
@@ -149,33 +124,23 @@ export default function LandingPage() {
             {/* Left 6 Columns (Tablet & Desktop): Static Headline + Action Hierarchy */}
             <div className="md:col-span-6 text-center md:text-left">
               {/* Crisp static badge */}
-              <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/95 backdrop-blur-md border border-teal-200/90 shadow-2xs text-xs sm:text-sm font-semibold text-teal-800 mb-3.5 sm:mb-4 whitespace-nowrap">
-                <Sparkles className="w-3.5 h-3.5 text-teal-600 shrink-0" />
-                <span>Manage your money the smarter way</span>
+              <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/95 backdrop-blur-md border border-slate-200 shadow-2xs text-xs sm:text-sm font-semibold text-slate-700 mb-4 whitespace-nowrap">
+                <span className="h-2 w-2 rounded-full bg-teal-600 shrink-0" />
+                <span>English · हिन्दी · বাংলা</span>
               </div>
 
-              <h1 className="text-[2rem] sm:text-4xl md:text-[2.55rem] lg:text-[3.35rem] xl:text-[3.65rem] font-extrabold text-slate-900 tracking-tight leading-[1.12] mb-3.5 sm:mb-4">
+              <h1 className="text-[2rem] sm:text-4xl md:text-[2.55rem] lg:text-[3.35rem] xl:text-[3.65rem] font-semibold text-slate-900 tracking-tight leading-[1.12] mb-3.5 sm:mb-4">
                 Spend less time counting,
                 <br />
-                <span className="bg-gradient-to-r from-[#0F766E] via-[#059669] to-[#0284C7] bg-clip-text text-transparent">
+                <span className="text-teal-700">
                   more time living
                 </span>
               </h1>
 
               {/* Static main tagline with zero delay */}
-              <p className="text-[15px] sm:text-lg text-slate-600 max-w-xl mx-auto md:mx-0 mb-3.5 sm:mb-4 leading-relaxed">
-                Track every rupee effortlessly by voice, camera, or text in your language, backed by a secured database.
+              <p className="text-[15px] sm:text-lg text-slate-600 max-w-xl mx-auto md:mx-0 mb-5 sm:mb-6 leading-relaxed">
+                Track every rupee effortlessly by voice, receipt scan, or text in your language.
               </p>
-
-              {/* Static multilingual capability pill (zero timed reveal or text cycling) */}
-              <div className="h-9 flex items-center justify-center md:justify-start mb-5 sm:mb-6">
-                <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-teal-50/90 border border-teal-200/80 text-xs sm:text-sm font-semibold text-teal-800 whitespace-nowrap shadow-2xs">
-                  <span className="h-2 w-2 rounded-full bg-teal-600 shrink-0" />
-                  <span className="font-mono">
-                    English · हिंदी · বাংলা · Receipt Scan
-                  </span>
-                </div>
-              </div>
 
               {/* Action Hierarchy: Low-profile text-only Login on LEFT + Elevated Start Tracking CTA on RIGHT */}
               <div className="flex flex-row items-center justify-center md:justify-start gap-3 sm:gap-5 flex-wrap">
@@ -214,7 +179,7 @@ export default function LandingPage() {
       {/* ── FEATURES (Aligned to exact same max-w-7xl container width as Hero) ── */}
       <section
         id="features"
-        className="scroll-mt-20 py-16 sm:py-24 bg-gradient-to-b from-[#e8f4fd] via-white to-[#f0f9f4]"
+        className="scroll-mt-20 py-16 sm:py-24 bg-slate-50"
       >
         <div className="max-w-7xl mx-auto w-full px-4 sm:px-6 lg:px-8">
           <div className="text-center mb-12 sm:mb-16">
@@ -235,14 +200,12 @@ export default function LandingPage() {
               return (
                 <SpotlightCard
                   key={feature.title}
-                  spotlightColor={feature.spotlight}
-                  className={`group rounded-3xl border border-slate-200/80 ${feature.cardAccent} bg-white p-6 sm:p-7 shadow-xs hover:shadow-xl transition-shadow duration-200 flex flex-col justify-between`}
+                  spotlightColor="rgba(20, 184, 166, 0.10)"
+                  className="group rounded-3xl border border-slate-200/80 hover:border-teal-300/80 bg-white p-6 sm:p-7 shadow-xs hover:shadow-xl transition-shadow duration-200 flex flex-col justify-between"
                 >
                   <div>
                     <div className="flex items-center gap-3.5 mb-4">
-                      <div
-                        className={`w-11 h-11 flex items-center justify-center rounded-2xl bg-gradient-to-br ${feature.iconGradient} text-white shadow-md shrink-0`}
-                      >
+                      <div className="w-11 h-11 flex items-center justify-center rounded-2xl bg-teal-50 text-teal-700 shadow-sm shrink-0">
                         <feature.icon className="w-5 h-5" />
                       </div>
                       <h3 className="text-lg font-bold text-slate-900">
@@ -266,7 +229,7 @@ export default function LandingPage() {
       {/* ── HOW IT WORKS ── */}
       <section
         id="how-it-works"
-        className="scroll-mt-20 py-16 sm:py-24 bg-gradient-to-b from-[#f0f9f4] to-[#e8f4fd]"
+        className="scroll-mt-20 py-16 sm:py-24 bg-slate-50"
       >
         <div className="max-w-7xl mx-auto w-full px-4 sm:px-6 lg:px-8">
           <div className="text-center mb-12 sm:mb-16">
@@ -286,15 +249,13 @@ export default function LandingPage() {
               <BorderBeam
                 key={step.number}
                 size="sm"
-                colorVariant={step.beamVariant}
+                colorVariant="ocean"
                 strength={0.65}
                 theme="light"
                 borderRadius={24}
               >
                 <div className="relative h-full rounded-3xl bg-white/95 backdrop-blur-xs border border-slate-200/80 p-6 sm:p-8 text-center shadow-sm hover:shadow-md transition-shadow">
-                  <div
-                    className={`w-14 h-14 mx-auto rounded-2xl bg-gradient-to-br ${step.gradient} text-white text-xl font-black flex items-center justify-center shadow-md mb-5`}
-                  >
+                  <div className="w-14 h-14 mx-auto rounded-2xl bg-slate-900 text-white text-xl font-black flex items-center justify-center shadow-md mb-5">
                     {step.number}
                   </div>
                   <h3 className="text-xl font-bold text-slate-900 mb-2.5">

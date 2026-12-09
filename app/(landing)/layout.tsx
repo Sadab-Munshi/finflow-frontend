@@ -97,15 +97,8 @@ export default function LandingLayout({ children }: { children: React.ReactNode 
             </Link>
           </div>
 
-          {/* ── MOBILE RIGHT CONTROLS: Low-profile Login + 48x48 Hamburger Menu Toggle ── */}
+          {/* ── MOBILE RIGHT CONTROLS: 48x48 Hamburger Menu Toggle ── */}
           <div ref={menuRef} className="flex md:hidden items-center gap-2 relative">
-            <Link
-              href="/login"
-              className="inline-flex items-center justify-center min-h-[48px] px-3 bg-transparent border-0 shadow-none text-sm font-semibold text-slate-600 hover:text-teal-700 transition-colors"
-            >
-              Login
-            </Link>
-
             <button
               type="button"
               onClick={() => setMenuOpen((v) => !v)}
@@ -285,7 +278,7 @@ export default function LandingLayout({ children }: { children: React.ReactNode 
           </div>
 
           <div className="border-t border-slate-200/80 pt-6 text-xs text-slate-500 flex items-center justify-center sm:justify-start">
-            <p className="italic">© 2026 Sadab Munshi. All rights reserved.</p>
+            <p>&#169; 2026 FinFlow. All rights reserved.</p>
           </div>
         </div>
       </footer>
