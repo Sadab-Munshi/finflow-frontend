@@ -23,7 +23,7 @@ const copy = {
   'forgot-password': {
     eyebrow: '',
     heading: 'Forgot your password?',
-    subtitle: "Enter your email and we'll send you a reset link.",
+    subtitle: 'Enter your email to receive a reset link.',
   },
   'set-password': {
     eyebrow: 'One last step',
@@ -41,8 +41,8 @@ export default function AuthShell({ mode, children }: AuthShellProps) {
   return (
     <main className="auth-dot-grid relative flex min-h-[100dvh] flex-col overflow-hidden bg-slate-50 px-5 py-[max(1.25rem,env(safe-area-inset-top))] pb-[max(1.25rem,env(safe-area-inset-bottom))] text-slate-950 sm:px-8">
       <div className="pointer-events-none absolute inset-x-0 top-0 h-72" aria-hidden="true">
-        <div className="absolute -top-24 left-[12%] h-56 w-56 rounded-full bg-teal-200/50 blur-3xl" />
-        <div className="absolute -top-16 right-[8%] h-52 w-52 rounded-full bg-violet-200/40 blur-3xl" />
+        <div className="absolute -top-24 left-[12%] h-56 w-56 rounded-full bg-[radial-gradient(circle,rgba(153,246,228,0.5)_0%,transparent_70%)]" />
+        <div className="absolute -top-16 right-[8%] h-52 w-52 rounded-full bg-[radial-gradient(circle,rgba(221,214,254,0.4)_0%,transparent_70%)]" />
       </div>
 
       <header className="relative z-10 flex w-full items-center justify-between gap-4">
@@ -70,7 +70,7 @@ export default function AuthShell({ mode, children }: AuthShellProps) {
             {activeCopy.eyebrow && (
               <p className="text-xs font-semibold uppercase tracking-[0.24em] text-teal-600">{activeCopy.eyebrow}</p>
             )}
-            <h1 className={`${activeCopy.eyebrow ? 'mt-3' : ''} text-[clamp(1.9rem,3vw+1.2rem,2.5rem)] font-semibold tracking-tight text-slate-950`}>
+            <h1 className={`${activeCopy.eyebrow ? 'mt-3' : ''} whitespace-nowrap text-[22px] font-semibold tracking-tight text-slate-900 sm:text-[26px]`}>
               {activeCopy.heading}
             </h1>
             {activeCopy.subtitle && (

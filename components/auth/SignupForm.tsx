@@ -195,12 +195,13 @@ export default function SignupForm() {
 
   return (
     <div className="auth-fade-up space-y-5" style={{ animationDelay: '90ms' }} onFocusCapture={warmUp}>
-      <div className="grid grid-cols-1 gap-3">
-        <GoogleButton />
-        <MicrosoftButton />
+      <div className="space-y-4">
+        <div className="grid grid-cols-1 gap-3">
+          <GoogleButton />
+          <MicrosoftButton />
+        </div>
+        <div className="h-px w-full bg-slate-200/70" aria-hidden="true" />
       </div>
-
-      <div className="h-px w-full bg-slate-200/70" aria-hidden="true" />
 
       {/* eslint-disable-next-line react-hooks/refs -- react-hook-form handleSubmit is safe as a form submit handler. */}
       <form onSubmit={handleSubmit(onSubmit)} className="space-y-4">
@@ -225,7 +226,7 @@ export default function SignupForm() {
           reserveHelperSpace={false}
         />
 
-        <div className="space-y-3">
+        <div>
           <AuthField
             {...register('password', {
               onChange: (event: ChangeEvent<HTMLInputElement>) => setPasswordValue(event.target.value),

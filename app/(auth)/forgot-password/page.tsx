@@ -4,7 +4,7 @@ import { useState } from 'react'
 import { useForm } from 'react-hook-form'
 import { zodResolver } from '@hookform/resolvers/zod'
 import { z } from 'zod'
-import { Mail, ArrowLeft, CheckCircle } from 'lucide-react'
+import { Mail, CheckCircle } from 'lucide-react'
 import { createClient } from '@/lib/supabase/client'
 import toast from 'react-hot-toast'
 import Link from 'next/link'
@@ -68,6 +68,7 @@ export default function ForgotPasswordPage() {
               status={loading ? 'loading' : 'idle'}
               idleLabel="Send reset link"
               loadingLabel="Sending…"
+              showArrow={false}
             />
           </form>
 
@@ -76,7 +77,6 @@ export default function ForgotPasswordPage() {
               href="/login"
               className="inline-flex items-center gap-1.5 font-semibold text-slate-900 underline decoration-teal-300 underline-offset-4 hover:text-teal-700"
             >
-              <ArrowLeft className="h-4 w-4" />
               Back to sign in
             </Link>
           </p>
@@ -104,7 +104,6 @@ export default function ForgotPasswordPage() {
               href="/login"
               className="inline-flex items-center gap-1.5 font-semibold text-slate-900 underline decoration-teal-300 underline-offset-4 hover:text-teal-700"
             >
-              <ArrowLeft className="h-4 w-4" />
               Back to sign in
             </Link>
           </p>

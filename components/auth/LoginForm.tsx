@@ -4,7 +4,7 @@ import { useState, type ChangeEvent } from 'react'
 import { useForm } from 'react-hook-form'
 import { zodResolver } from '@hookform/resolvers/zod'
 import { z } from 'zod'
-import { FlaskConical, Lock, Mail } from 'lucide-react'
+import { Lock, Mail } from 'lucide-react'
 import { createClient } from '@/lib/supabase/client'
 import { identifyUser, track } from '@/lib/posthog'
 import toast from 'react-hot-toast'
@@ -89,20 +89,15 @@ export default function LoginForm() {
     }
   }
 
-  const handleDemoCredentials = () => {
-    setValue('email', 'demo@finflow.com', { shouldValidate: true, shouldDirty: true })
-    setValue('password', '#demofinflow2026', { shouldValidate: true, shouldDirty: true })
-    setEmailValue('demo@finflow.com')
-  }
-
   return (
     <div className="auth-fade-up space-y-5" style={{ animationDelay: '90ms' }} onFocusCapture={warmUp}>
-      <div className="grid grid-cols-1 gap-3">
-        <GoogleButton />
-        <MicrosoftButton />
+      <div className="space-y-4">
+        <div className="grid grid-cols-1 gap-3">
+          <GoogleButton />
+          <MicrosoftButton />
+        </div>
+        <div className="h-px w-full bg-slate-200/70" aria-hidden="true" />
       </div>
-
-      <div className="h-px w-full bg-slate-200/70" aria-hidden="true" />
 
       {/* eslint-disable-next-line react-hooks/refs -- react-hook-form handleSubmit is safe as a form submit handler. */}
       <form onSubmit={handleSubmit(onSubmit)} className="space-y-4">
@@ -117,17 +112,6 @@ export default function LoginForm() {
           icon={<Mail className="h-4 w-4" />}
           error={errors.email?.message}
           isValid={emailLooksValid}
-          action={process.env.NODE_ENV !== 'production' ? (
-            <button
-              type="button"
-              onClick={handleDemoCredentials}
-              className="inline-flex h-8 w-8 items-center justify-center rounded-full border border-dashed border-slate-300 bg-white text-slate-500 transition-all hover:border-teal-300 hover:text-slate-800 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-400"
-              aria-label="Fill demo credentials"
-              title="Fill demo credentials"
-            >
-              <FlaskConical className="h-4 w-4" />
-            </button>
-          ) : undefined}
           suggestion={emailSuggestion ? {
             label: emailSuggestion,
             onApply: () => {

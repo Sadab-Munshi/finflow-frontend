@@ -11,6 +11,7 @@ interface AuthPrimaryButtonProps extends ButtonHTMLAttributes<HTMLButtonElement>
   idleLabel: string
   loadingLabel?: string
   successLabel?: string
+  showArrow?: boolean
 }
 
 export default function AuthPrimaryButton({
@@ -18,6 +19,7 @@ export default function AuthPrimaryButton({
   idleLabel,
   loadingLabel = 'Just a second…',
   successLabel = 'Done',
+  showArrow = true,
   className,
   disabled,
   ...props
@@ -50,7 +52,7 @@ export default function AuthPrimaryButton({
       ) : (
         <span className="relative flex items-center gap-2">
           {idleLabel}
-          <ArrowRight className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-0.5" />
+          {showArrow && <ArrowRight className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-0.5" />}
         </span>
       )}
     </button>
