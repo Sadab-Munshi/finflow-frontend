@@ -4,7 +4,7 @@ import { useEffect, useState, type ChangeEvent } from 'react'
 import { useForm } from 'react-hook-form'
 import { zodResolver } from '@hookform/resolvers/zod'
 import { z } from 'zod'
-import { Lock, Mail, ShieldCheck } from 'lucide-react'
+import { Lock, Mail } from 'lucide-react'
 import { createClient } from '@/lib/supabase/client'
 import toast from 'react-hot-toast'
 import Link from 'next/link'
@@ -13,7 +13,7 @@ import { useInvisibleTurnstile } from './useInvisibleTurnstile'
 import GoogleButton from './GoogleButton'
 import MicrosoftButton from './MicrosoftButton'
 import AuthField from './AuthField'
-import AuthModeSwitcher from './AuthModeSwitcher'
+import AuthLegalConsent from './AuthLegalConsent'
 import AuthPrimaryButton from './AuthPrimaryButton'
 import AuthSuccessState from './AuthSuccessState'
 import PasswordStrengthMeter from './PasswordStrengthMeter'
@@ -195,17 +195,12 @@ export default function SignupForm() {
 
   return (
     <div className="auth-fade-up space-y-5" style={{ animationDelay: '90ms' }} onFocusCapture={warmUp}>
-      <AuthModeSwitcher mode="signup" />
-
-      <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
-        <GoogleButton />
-        <MicrosoftButton />
-      </div>
-
-      <div className="flex items-center gap-3">
-        <div className="h-px flex-1 bg-gradient-to-r from-transparent to-slate-200" />
-        <span className="text-xs font-semibold uppercase tracking-[0.18em] text-slate-400">or with email</span>
-        <div className="h-px flex-1 bg-gradient-to-l from-transparent to-slate-200" />
+      <div className="space-y-4">
+        <div className="grid grid-cols-1 gap-3">
+          <GoogleButton />
+          <MicrosoftButton />
+        </div>
+        <div className="h-px w-full bg-slate-200/70" aria-hidden="true" />
       </div>
 
       {/* eslint-disable-next-line react-hooks/refs -- react-hook-form handleSubmit is safe as a form submit handler. */}
@@ -231,7 +226,7 @@ export default function SignupForm() {
           reserveHelperSpace={false}
         />
 
-        <div className="space-y-3">
+        <div>
           <AuthField
             {...register('password', {
               onChange: (event: ChangeEvent<HTMLInputElement>) => setPasswordValue(event.target.value),
@@ -248,6 +243,8 @@ export default function SignupForm() {
           <PasswordStrengthMeter password={passwordValue} />
         </div>
 
+        <AuthLegalConsent />
+
         <AuthPrimaryButton
           type="submit"
           status={submitState}
@@ -255,19 +252,7 @@ export default function SignupForm() {
           loadingLabel="Creating account…"
           successLabel="Check your inbox"
         />
-
-        <p className="text-center text-xs leading-5 text-slate-400">
-          By creating an account, you agree to our{' '}
-          <Link href="/terms" target="_blank" rel="noopener noreferrer" className="font-semibold text-slate-500 underline decoration-slate-300 underline-offset-2 hover:text-teal-700">Terms</Link>
-          {' & '}
-          <Link href="/privacy" target="_blank" rel="noopener noreferrer" className="font-semibold text-slate-500 underline decoration-slate-300 underline-offset-2 hover:text-teal-700">Privacy Policy</Link>.
-        </p>
       </form>
-
-      <p className="mx-auto flex max-w-sm items-start justify-center gap-2 text-left text-xs font-medium text-slate-500">
-        <ShieldCheck className="mt-0.5 h-3.5 w-3.5 shrink-0 text-teal-600" />
-        <span>Read-only connections and full data deletion controls keep you in charge.</span>
-      </p>
 
       <p className="text-center text-sm text-slate-500">
         Already have an account?{' '}
