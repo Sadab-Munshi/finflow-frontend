@@ -19,15 +19,14 @@ export default function CookiePolicyPage() {
           Cookie Policy
         </h1>
         <p className="text-neutral-600">
-          Effective Date: August 13, 2026
+          Effective Date: December 2026
         </p>
       </div>
 
       <div className="prose prose-neutral max-w-none">
         <p className="text-lg text-neutral-700 leading-relaxed mb-8">
-          FinFlow uses minimal, privacy-respecting cookies and browser storage strictly required to
-          keep your account authenticated, remember your language preferences, and protect forms
-          against automated abuse.
+          FinFlow uses first-party cookies and browser storage strictly required to
+          maintain authenticated sessions, remember your UI preferences, measure performance, and detect suspicious activity.
         </p>
 
         <section className="mb-10">
@@ -44,12 +43,12 @@ export default function CookiePolicyPage() {
 
         <section className="mb-10">
           <h2 className="text-xl font-semibold text-neutral-900 mb-4">
-            Preference &amp; Security Storage
+            Performance, Telemetry &amp; Security Storage
           </h2>
           <p className="text-neutral-700 leading-relaxed">
             FinFlow stores non-sensitive UI preferences such as your chosen display language
             (English, हिंदी, or বাংলা) and uses security verification tokens during login and
-            registration to protect your account against unauthorized automated requests. We never
+            registration to protect your account against unauthorized automated requests. We also use <strong>PostHog</strong> to securely store usage telemetry data to measure performance, debug technical issues, and improve your user experience. We never
             use third-party advertising trackers or cross-site ad profiling cookies.
           </p>
         </section>
