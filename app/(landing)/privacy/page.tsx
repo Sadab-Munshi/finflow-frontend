@@ -21,7 +21,7 @@ export default function PrivacyPolicyPage() {
           Privacy Policy
         </h1>
         <p className="text-neutral-600">
-          Effective Date: August 13, 2026
+          Effective Date: December 2026
         </p>
       </div>
 
@@ -77,6 +77,9 @@ export default function PrivacyPolicyPage() {
               <strong>Usage Data:</strong> We collect anonymous, aggregated information about how
               you interact with FinFlow — such as feature usage frequency — to help us improve
               the product. This data never includes your personal financial details.
+            </p>
+            <p>
+              <strong>Device, Security &amp; Technical Information:</strong> Automatically collected when you access FinFlow, including your device model, hardware specifications (CPU architecture, core count, memory, GPU renderer, screen resolution, pixel density, touch capability), operating system and version, browser name and version, language, timezone, network connection type, IP address, approximate geographic location, and PostHog session/usage telemetry. This data is collected explicitly for account protection, fraud and abuse prevention, debugging device-specific issues, and keeping the platform safe and reliable.
             </p>
           </div>
         </section>

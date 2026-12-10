@@ -72,6 +72,19 @@ const nextConfig: NextConfig = {
     }
     return config;
   },
+  async rewrites() {
+    const posthogHost = process.env.NEXT_PUBLIC_POSTHOG_HOST || 'https://us.i.posthog.com';
+    return [
+      {
+        source: '/ingest/static/:path*',
+        destination: 'https://us-assets.i.posthog.com/static/:path*',
+      },
+      {
+        source: '/ingest/:path*',
+        destination: `${posthogHost}/:path*`,
+      },
+    ];
+  },
   async headers() {
     return [
       {
@@ -91,6 +104,10 @@ const nextConfig: NextConfig = {
           {
             key: "Cross-Origin-Opener-Policy",
             value: "same-origin",
+          },
+          {
+            key: "Accept-CH",
+            value: "Sec-CH-UA-Model, Sec-CH-UA-Platform, Sec-CH-UA-Platform-Version, Sec-CH-UA-Mobile, Sec-CH-UA-Arch, Sec-CH-UA-Full-Version-List",
           },
           {
             key: "Content-Security-Policy",

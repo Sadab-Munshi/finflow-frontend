@@ -19,7 +19,7 @@ export default function TermsOfServicePage() {
           Terms of Service
         </h1>
         <p className="text-neutral-600">
-          Effective Date: August 13, 2026
+          Effective Date: December 2026
         </p>
       </div>
 
