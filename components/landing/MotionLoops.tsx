@@ -35,6 +35,8 @@ export function HeroCardSwapLoop() {
 
       {/* Full-bleed 4:3 Product Showcase Video Card */}
       <div className="relative rounded-3xl bg-white border border-slate-200/90 overflow-hidden shadow-[0_24px_60px_-15px_rgba(15,23,42,0.14),0_0_32px_-8px_rgba(13,148,136,0.12)]">
+        {/* Mask out the baked-in green progress/story timer line at the top edge of the video */}
+        <div className="absolute top-0 left-0 right-0 h-2 bg-white z-10" aria-hidden="true" />
         <video
           ref={videoRef}
           autoPlay

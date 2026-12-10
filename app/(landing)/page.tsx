@@ -6,7 +6,7 @@ export const metadata: Metadata = {
     absolute: 'FinFlow',
   },
   description:
-    'Free personal finance tracker for India. Track expenses by voice, WhatsApp, or photo. Hindi, English & Bengali supported.',
+    'Free personal finance manager for India. Log expenses by voice, WhatsApp, or photo. Hindi, English & Bengali supported.',
   alternates: {
     canonical: 'https://app.sadabmunshi.me',
   },
