@@ -112,7 +112,7 @@ export default function LandingPage() {
   return (
     <div className="overflow-x-hidden">
       {/* ── HERO (Instant static text rendering, 2-col on tablet, balanced full-width container on desktop) ── */}
-      <section className="relative z-0 min-h-fit flex flex-col justify-center pt-4 pb-10 md:py-14 lg:py-20 bg-slate-50">
+      <section className="relative z-0 min-h-fit flex flex-col justify-center pt-24 sm:pt-28 lg:pt-36 pb-10 md:pb-14 lg:pb-20 bg-slate-50">
         {/* Ambient multi-layered glow backdrop */}
         <div className="absolute inset-0 -z-10 overflow-hidden pointer-events-none">
           <div className="absolute -top-24 left-[12%] h-[340px] w-[520px] rounded-full bg-[radial-gradient(circle,rgba(153,246,228,0.5)_0%,transparent_70%)]" />
