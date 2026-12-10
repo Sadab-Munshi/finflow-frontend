@@ -73,9 +73,9 @@ export default function LandingPage() {
       Visual: MonthlyReportVisual,
     },
     {
-      title: 'Budget Tracking',
+      title: 'Smart Budgets',
       description:
-        'Set budgets for different categories and track your progress in real-time.',
+        'Set budgets for different categories and stay on top of your spending in real time.',
       icon: PiggyBank,
       Visual: BudgetGaugeVisual,
     },
@@ -103,7 +103,7 @@ export default function LandingPage() {
     },
     {
       number: '03',
-      title: 'Track and Grow',
+      title: 'Review and Grow',
       description:
         'Watch your financial picture come together with insights and reports.',
     },
@@ -130,10 +130,10 @@ export default function LandingPage() {
 
               {/* Static main tagline with zero delay */}
               <p className="text-[15px] sm:text-lg text-slate-600 max-w-xl mx-auto md:mx-0 mb-5 sm:mb-6 leading-relaxed">
-                Track every rupee effortlessly by voice, receipt scan, or text in your language.
+                Log every rupee effortlessly by voice, receipt scan, or text in your language.
               </p>
 
-              {/* Action Hierarchy: Low-profile text-only Login on LEFT + Elevated Start Tracking CTA on RIGHT */}
+              {/* Action Hierarchy: Low-profile text-only Login on LEFT + Elevated Start Managing CTA on RIGHT */}
               <div className="flex flex-row items-center justify-center md:justify-start gap-3 sm:gap-5 flex-wrap">
                 <Link
                   href="/login"
@@ -153,7 +153,7 @@ export default function LandingPage() {
                     href="/signup"
                     className="inline-flex items-center justify-center h-12 sm:h-[52px] px-8 sm:px-9 rounded-full bg-gradient-to-b from-[#14B8A6] via-[#0D9488] to-[#0F766E] text-white text-[15px] font-bold tracking-tight shadow-[inset_0_1px_0_rgba(255,255,255,0.32),0_12px_28px_-6px_rgba(13,148,136,0.48),0_4px_12px_-2px_rgba(15,23,42,0.12)] hover:-translate-y-0.5 hover:shadow-[inset_0_1px_0_rgba(255,255,255,0.42),0_18px_36px_-6px_rgba(20,184,166,0.62),0_6px_16px_-2px_rgba(15,23,42,0.15)] active:translate-y-0 transition-all duration-200"
                   >
-                    Start Tracking
+                    Start Managing
                   </Link>
                 </BorderBeam>
               </div>
@@ -278,7 +278,7 @@ export default function LandingPage() {
             Ready to take control of your finances?
           </h2>
           <p className="text-base sm:text-lg text-teal-100/90 mb-9 max-w-2xl mx-auto leading-relaxed">
-            Start tracking your finances smarter, effortlessly in your language, with your data securely stored.
+            Start managing your finances smarter, effortlessly in your language, with your data securely stored.
           </p>
           <div className="inline-block">
             <BorderBeam
@@ -292,7 +292,7 @@ export default function LandingPage() {
                 href="/signup"
                 className="inline-flex items-center justify-center h-12 sm:h-[52px] px-9 rounded-full bg-white text-[#0F766E] font-bold text-[15px] shadow-[0_14px_32px_-6px_rgba(0,0,0,0.35),0_0_24px_rgba(45,212,191,0.32)] hover:-translate-y-0.5 hover:bg-teal-50 hover:shadow-[0_20px_40px_-6px_rgba(0,0,0,0.42),0_0_34px_rgba(45,212,191,0.52)] active:translate-y-0 transition-all duration-200"
               >
-                Start Tracking
+                Start Managing
               </Link>
             </BorderBeam>
           </div>

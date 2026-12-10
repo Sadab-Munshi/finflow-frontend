@@ -136,7 +136,7 @@ export default function LandingLayout({ children }: { children: React.ReactNode 
               href="/signup"
               className="hidden lg:inline-flex items-center justify-center h-12 px-6 rounded-full bg-gradient-to-b from-[#14B8A6] via-[#0D9488] to-[#0F766E] text-white text-sm font-semibold whitespace-nowrap shadow-[inset_0_1px_0_rgba(255,255,255,0.28),0_8px_20px_-4px_rgba(13,148,136,0.42),0_2px_6px_rgba(15,23,42,0.08)] hover:-translate-y-0.5 hover:shadow-[inset_0_1px_0_rgba(255,255,255,0.38),0_14px_28px_-4px_rgba(20,184,166,0.55),0_4px_10px_rgba(15,23,42,0.12)] active:translate-y-0 transition-all duration-200"
             >
-              Start Tracking
+              Start Managing
             </Link>
           </div>
 
@@ -231,7 +231,7 @@ export default function LandingLayout({ children }: { children: React.ReactNode 
                 />
               </Link>
               <p className="text-sm text-slate-600 leading-relaxed">
-                Smart expense tracking built for effortless daily finances.
+                Simple money management built for effortless daily clarity.
               </p>
             </div>
 
