@@ -24,13 +24,13 @@ const inter = Inter({ subsets: ['latin'], display: 'swap', preload: true })
 
 export const metadata: Metadata = {
   title: {
-    default: 'FinFlow',
+    default: 'FinFlow — Simple Personal Finance Management',
     template: '%s | FinFlow',
   },
   description:
-    'Track every rupee effortlessly. Add expenses by voice, photo, or text in Hindi, English, or Bengali. Free personal finance tracker for India.',
+    'Log every rupee effortlessly by voice, receipt scan, or text in English, हिन्दी, and বাংলা.',
 
-  metadataBase: new URL('https://www.app.sadabmunshi.me'),
+  metadataBase: new URL('https://app.sadabmunshi.me'),
   alternates: {
     canonical: '/',
   },
@@ -46,26 +46,26 @@ export const metadata: Metadata = {
   openGraph: {
     type: 'website',
     siteName: 'FinFlow',
-    title: 'FinFlow',
+    title: 'FinFlow — Simple Personal Finance Management',
     description:
-      'Track every rupee effortlessly. Voice, photo, or text — in your language.',
-    url: 'https://www.app.sadabmunshi.me',
+      'Log every rupee effortlessly by voice, receipt scan, or text in English, हिन्दी, and বাংলা.',
+    url: 'https://app.sadabmunshi.me',
     images: [
       {
-        url: '/og-image.png',
+        url: '/og-image.png?v=2',
         width: 1200,
         height: 630,
-        alt: 'FinFlow — Personal Finance Tracker for India',
+        alt: 'Your money, in your control. — FinFlow',
       },
     ],
   },
 
   twitter: {
     card: 'summary_large_image',
-    title: 'FinFlow',
+    title: 'FinFlow — Simple Personal Finance Management',
     description:
-      'Track every rupee effortlessly. Voice, photo, or text — in your language.',
-    images: ['/og-image.png'],
+      'Log every rupee effortlessly by voice, receipt scan, or text in English, हिन्दी, and বাংলা.',
+    images: ['/og-image.png?v=2'],
   },
 
   applicationName: 'FinFlow',
@@ -76,18 +76,18 @@ export const metadata: Metadata = {
     title: 'FinFlow',
   },
   keywords: [
-    'expense tracker India',
+    'expense manager India',
     'personal finance app',
-    'budget tracker Hindi',
-    'rupee tracker',
-    'voice expense tracker',
+    'budget manager Hindi',
+    'rupee manager',
+    'voice expense logger',
     'WhatsApp expense bot',
     'FinFlow',
     'free finance app India',
     'monthly budget India',
-    'Bengali expense tracker',
+    'Bengali expense manager',
   ],
-  authors: [{ name: 'Sadab Munshi', url: 'https://www.app.sadabmunshi.me' }],
+  authors: [{ name: 'Sadab Munshi', url: 'https://app.sadabmunshi.me' }],
   creator: 'Sadab Munshi',
   publisher: 'FinFlow',
 

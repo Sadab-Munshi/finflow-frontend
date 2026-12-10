@@ -3,10 +3,10 @@ import HomeContent from './HomeContent'
 
 export const metadata: Metadata = {
   title: {
-    absolute: 'FinFlow',
+    absolute: 'FinFlow — Simple Personal Finance Management',
   },
   description:
-    'Free personal finance manager for India. Log expenses by voice, WhatsApp, or photo. Hindi, English & Bengali supported.',
+    'Log every rupee effortlessly by voice, receipt scan, or text in English, हिन्दी, and বাংলা.',
   alternates: {
     canonical: 'https://app.sadabmunshi.me',
   },
