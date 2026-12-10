@@ -1,6 +1,7 @@
 'use client'
 
 import { useState, useEffect, useRef } from 'react'
+import { usePathname } from 'next/navigation'
 import Link from 'next/link'
 import Image from 'next/image'
 import {
@@ -24,6 +25,8 @@ const DESKTOP_NAV_LINKS = [
 ]
 
 export default function LandingLayout({ children }: { children: React.ReactNode }) {
+  const pathname = usePathname()
+  const isHome = pathname === '/'
   const [menuOpen, setMenuOpen] = useState(false)
   const [scrolled, setScrolled] = useState(false)
   const [hidden, setHidden] = useState(false)
@@ -206,7 +209,7 @@ export default function LandingLayout({ children }: { children: React.ReactNode 
       </header>
 
       {/* ── PAGE CONTENT ── */}
-      <main className="flex-1 pt-[68px]">{children}</main>
+      <main className={`flex-1 ${isHome ? '' : 'pt-[68px]'}`}>{children}</main>
 
       {/* ── CLEAN LIGHT FOOTER (Aligned to site's light off-white aesthetic & max-w-7xl container) ── */}
       <footer id="about" className="bg-[#F8FAFC] text-slate-600 pt-14 pb-8 border-t border-slate-200/90">
