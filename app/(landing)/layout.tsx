@@ -32,17 +32,27 @@ export default function LandingLayout({ children }: { children: React.ReactNode 
 
   /* ── scroll listener for glass effect & hide on scroll down ── */
   useEffect(() => {
+    let ticking = false
     const handleScroll = () => {
-      const currentScrollY = window.scrollY
-      setScrolled(currentScrollY > 20)
+      if (!ticking) {
+        window.requestAnimationFrame(() => {
+          const currentScrollY = window.scrollY
+          setScrolled(currentScrollY > 24)
 
-      if (currentScrollY > lastScrollY.current && currentScrollY > 100) {
-        setHidden(true)
-        setMenuOpen(false) // auto-close menu when scrolling down
-      } else {
-        setHidden(false)
+          const delta = currentScrollY - lastScrollY.current
+          if (Math.abs(delta) > 8) {
+            if (delta > 0 && currentScrollY > 100) {
+              setHidden(true)
+              setMenuOpen(false) // auto-close menu when scrolling down
+            } else {
+              setHidden(false)
+            }
+            lastScrollY.current = currentScrollY
+          }
+          ticking = false
+        })
+        ticking = true
       }
-      lastScrollY.current = currentScrollY
     }
     
     window.addEventListener('scroll', handleScroll, { passive: true })
@@ -73,12 +83,12 @@ export default function LandingLayout({ children }: { children: React.ReactNode 
     <div className="min-h-screen flex flex-col bg-[#F8FAFC] text-slate-900 selection:bg-teal-600 selection:text-white">
       {/* ── HEADER ── */}
       <header
-        className={`fixed top-0 left-0 right-0 z-50 transition-all duration-200 ${
+        className={`fixed top-0 left-0 right-0 z-50 transition-transform duration-200 ease-out will-change-transform ${
           hidden ? '-translate-y-full' : 'translate-y-0'
         } ${
           scrolled
-            ? 'bg-white/80 backdrop-blur-md border-b border-slate-200/60'
-            : 'bg-transparent border-b-0'
+            ? 'bg-white/85 backdrop-blur-md border-b border-slate-200/60'
+            : 'bg-transparent border-transparent shadow-none backdrop-blur-none'
         }`}
       >
         <div className="max-w-7xl mx-auto w-full h-14 lg:h-16 flex items-center justify-between px-4 sm:px-6">
