@@ -123,18 +123,9 @@ export default function LandingPage() {
           <div className="grid grid-cols-1 md:grid-cols-12 gap-6 md:gap-8 lg:gap-12 items-center">
             {/* Left 6 Columns (Tablet & Desktop): Static Headline + Action Hierarchy */}
             <div className="md:col-span-6 text-center md:text-left">
-              {/* Crisp static badge */}
-              <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/95 backdrop-blur-md border border-slate-200 shadow-2xs text-xs sm:text-sm font-semibold text-slate-700 mb-4 whitespace-nowrap">
-                <span className="h-2 w-2 rounded-full bg-teal-600 shrink-0" />
-                <span>English · हिन्दी · বাংলা</span>
-              </div>
-
-              <h1 className="text-[2rem] sm:text-4xl md:text-[2.55rem] lg:text-[3.35rem] xl:text-[3.65rem] font-semibold text-slate-900 tracking-tight leading-[1.12] mb-3.5 sm:mb-4">
-                Spend less time counting,
-                <br />
-                <span className="text-teal-700">
-                  more time living
-                </span>
+              <h1 className="text-[26px] min-[400px]:text-[28px] sm:text-[42px] lg:text-[60px] font-medium leading-[1.15] tracking-[-0.025em] text-slate-900 mb-3.5 sm:mb-4">
+                Spend less time counting,<br />
+                <span className="text-teal-700">more time living</span>
               </h1>
 
               {/* Static main tagline with zero delay */}

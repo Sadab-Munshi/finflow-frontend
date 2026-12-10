@@ -25,7 +25,29 @@ const DESKTOP_NAV_LINKS = [
 
 export default function LandingLayout({ children }: { children: React.ReactNode }) {
   const [menuOpen, setMenuOpen] = useState(false)
+  const [scrolled, setScrolled] = useState(false)
+  const [hidden, setHidden] = useState(false)
   const menuRef = useRef<HTMLDivElement>(null)
+  const lastScrollY = useRef(0)
+
+  /* ── scroll listener for glass effect & hide on scroll down ── */
+  useEffect(() => {
+    const handleScroll = () => {
+      const currentScrollY = window.scrollY
+      setScrolled(currentScrollY > 20)
+
+      if (currentScrollY > lastScrollY.current && currentScrollY > 100) {
+        setHidden(true)
+        setMenuOpen(false) // auto-close menu when scrolling down
+      } else {
+        setHidden(false)
+      }
+      lastScrollY.current = currentScrollY
+    }
+    
+    window.addEventListener('scroll', handleScroll, { passive: true })
+    return () => window.removeEventListener('scroll', handleScroll)
+  }, [])
 
   /* ── close menu on outside click ── */
   useEffect(() => {
@@ -49,9 +71,17 @@ export default function LandingLayout({ children }: { children: React.ReactNode 
 
   return (
     <div className="min-h-screen flex flex-col bg-[#F8FAFC] text-slate-900 selection:bg-teal-600 selection:text-white">
-      {/* ── HEADER (Static instant visibility, zero scroll listeners) ── */}
-      <header className="fixed top-0 left-0 right-0 z-50 border-b border-slate-200/75 bg-white/95 backdrop-blur-md">
-        <div className="max-w-7xl mx-auto w-full h-[68px] flex items-center justify-between px-4 sm:px-6 lg:px-8">
+      {/* ── HEADER ── */}
+      <header
+        className={`fixed top-0 left-0 right-0 z-50 transition-all duration-200 ${
+          hidden ? '-translate-y-full' : 'translate-y-0'
+        } ${
+          scrolled
+            ? 'bg-white/80 backdrop-blur-md border-b border-slate-200/60'
+            : 'bg-transparent border-b-0'
+        }`}
+      >
+        <div className="max-w-7xl mx-auto w-full h-14 lg:h-16 flex items-center justify-between px-4 sm:px-6">
           {/* Brand Logo */}
           <Link href="/" className="flex items-center shrink-0 min-h-[48px]" aria-label="FinFlow home">
             <Image
@@ -60,7 +90,7 @@ export default function LandingLayout({ children }: { children: React.ReactNode 
               width={126}
               height={40}
               unoptimized
-              className="h-9 w-auto object-contain"
+              className="h-8 lg:h-9 w-auto object-contain"
               priority
             />
           </Link>
@@ -104,13 +134,9 @@ export default function LandingLayout({ children }: { children: React.ReactNode 
               onClick={() => setMenuOpen((v) => !v)}
               aria-expanded={menuOpen}
               aria-label="Open menu"
-              className={`flex items-center justify-center w-12 h-12 rounded-full border transition-all duration-200 ${
-                menuOpen
-                  ? 'bg-slate-900 text-white border-slate-900'
-                  : 'bg-white text-slate-700 border-slate-200 hover:border-slate-400 hover:text-slate-950'
-              }`}
+              className="flex items-center justify-center p-2 text-slate-700 hover:text-slate-900 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-400 rounded-md"
             >
-              {menuOpen ? <X size={18} /> : <Menu size={18} />}
+              {menuOpen ? <X size={24} /> : <Menu size={24} />}
             </button>
 
             {/* ── MOBILE DROPDOWN PANEL ── */}
