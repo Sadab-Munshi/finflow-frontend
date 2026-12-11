@@ -101,7 +101,7 @@ export default function AboutContent() {
 
             <div className="rounded-2xl border border-slate-200 p-6 flex flex-col items-center text-center">
               <div className="h-12 px-4 rounded-xl bg-white border border-slate-200/80 flex items-center justify-center mb-4">
-                <img src="/logos/aws.svg" alt="Amazon Web Services" className="max-h-6 w-auto" />
+                <img src="/logos/aws.png" alt="Amazon Web Services" className="max-h-6 w-auto" />
               </div>
               <h4 className="font-medium text-slate-900 mb-1">Amazon Web Services</h4>
               <p className="text-xs text-slate-500">Cloud infrastructure, storage, and delivery services.</p>
