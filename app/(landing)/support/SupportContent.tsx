@@ -56,6 +56,26 @@ export default function SupportPage() {
         </p>
       </div>
 
+      {/* Quick Help Cards */}
+      <section className="mb-12 grid grid-cols-1 sm:grid-cols-2 gap-4">
+        <a href="/user-guide" className="group rounded-2xl bg-white border border-neutral-200 p-6 shadow-sm hover:border-teal-300 hover:shadow-md transition-all flex flex-col items-start text-left">
+          <div className="w-10 h-10 rounded-xl bg-teal-50 text-teal-700 flex items-center justify-center mb-4">
+            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>
+          </div>
+          <h3 className="text-lg font-semibold text-neutral-900 mb-1">User Guide</h3>
+          <p className="text-sm text-neutral-600 mb-4">Learn how to use FinFlow's features effectively.</p>
+          <span className="text-sm font-medium text-teal-700 group-hover:text-teal-800 flex items-center gap-1 mt-auto">Read Guide &rarr;</span>
+        </a>
+        <a href="https://status.app.sadabmunshi.me" target="_blank" rel="noreferrer" className="group rounded-2xl bg-white border border-neutral-200 p-6 shadow-sm hover:border-teal-300 hover:shadow-md transition-all flex flex-col items-start text-left">
+          <div className="w-10 h-10 rounded-xl bg-teal-50 text-teal-700 flex items-center justify-center mb-4">
+            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+          </div>
+          <h3 className="text-lg font-semibold text-neutral-900 mb-1">System Status</h3>
+          <p className="text-sm text-neutral-600 mb-4">Check for any ongoing incidents or maintenance.</p>
+          <span className="text-sm font-medium text-teal-700 group-hover:text-teal-800 flex items-center gap-1 mt-auto">View Status &rarr;</span>
+        </a>
+      </section>
+
       {/* Contact Section */}
       <section className="mb-16">
         <div className="bg-neutral-50 rounded-2xl p-8 sm:p-12 text-center">
