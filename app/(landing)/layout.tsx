@@ -21,7 +21,7 @@ const DESKTOP_NAV_LINKS = [
   { href: '/#features', label: 'Features' },
   { href: '/#how-it-works', label: 'How It Works' },
   { href: '/user-guide', label: 'User Guide' },
-  { href: '/support', label: 'About Us' },
+  { href: '/about', label: 'About Us' },
 ]
 
 export default function LandingLayout({ children }: { children: React.ReactNode }) {
@@ -184,8 +184,9 @@ export default function LandingLayout({ children }: { children: React.ReactNode 
                     Resources
                   </p>
                   {[
+                    { href: '/about', label: 'About Us', Icon: HelpCircle },
                     { href: '/user-guide', label: 'User Guide', Icon: BookOpen },
-                    { href: '/support', label: 'About Us & Support', Icon: HelpCircle },
+                    { href: '/support', label: 'Support', Icon: HelpCircle },
                     { href: '/privacy', label: 'Privacy Policy', Icon: ShieldCheck },
                     { href: '/terms', label: 'Terms of Service', Icon: FileText },
                     { href: '/cookies', label: 'Cookie Policy', Icon: Cookie },
@@ -240,10 +241,18 @@ export default function LandingLayout({ children }: { children: React.ReactNode 
               <ul className="space-y-1 text-sm">
                 <li>
                   <Link
+                    href="/about"
+                    className="inline-flex items-center min-h-[48px] sm:min-h-[40px] text-slate-600 hover:text-teal-700 transition-colors"
+                  >
+                    About Us
+                  </Link>
+                </li>
+                <li>
+                  <Link
                     href="/support"
                     className="inline-flex items-center min-h-[48px] sm:min-h-[40px] text-slate-600 hover:text-teal-700 transition-colors"
                   >
-                    About Us &amp; Support
+                    Support
                   </Link>
                 </li>
                 <li>
