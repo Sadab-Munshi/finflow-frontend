@@ -109,7 +109,7 @@ export default function AboutContent() {
 
             <div className="rounded-2xl border border-slate-200 p-6 flex flex-col items-center text-center">
               <div className="h-12 px-4 rounded-xl bg-white border border-slate-200/80 flex items-center justify-center mb-4">
-                <img src="/logos/xiaomi.svg" alt="Xiaomi MiMo" className="max-h-6 w-auto" />
+                <img src="/logos/xiaomi-mimo.svg" alt="Xiaomi MiMo" className="max-h-6 w-auto" />
               </div>
               <h4 className="font-medium text-slate-900 mb-1">Xiaomi MiMo</h4>
               <p className="text-xs text-slate-500">AI model APIs, language intelligence, and developer token grant support powering FinFlow's AI development.</p>
