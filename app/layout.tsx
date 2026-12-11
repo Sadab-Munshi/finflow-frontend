@@ -52,8 +52,8 @@ export const metadata: Metadata = {
     url: 'https://app.sadabmunshi.me',
     images: [
       {
-        url: 'https://app.sadabmunshi.me/og-image.jpg',
-        secureUrl: 'https://app.sadabmunshi.me/og-image.jpg',
+        url: 'https://app.sadabmunshi.me/og-image.jpg?v=3',
+        secureUrl: 'https://app.sadabmunshi.me/og-image.jpg?v=3',
         width: 1200,
         height: 630,
         alt: 'Your money, in your control. — FinFlow',
@@ -67,7 +67,7 @@ export const metadata: Metadata = {
     title: 'FinFlow — Simple Personal Finance Management',
     description:
       'Log every rupee effortlessly by voice, receipt scan, or text in English, हिन्दी, and বাংলা.',
-    images: ['https://app.sadabmunshi.me/og-image.jpg'],
+    images: ['https://app.sadabmunshi.me/og-image.jpg?v=3'],
   },
 
   applicationName: 'FinFlow',
